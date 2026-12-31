@@ -1,0 +1,103 @@
+---
+import "../styles/tokens.css";
+import mark from "../../brand-kit/logo/raptor-mark.svg?raw";
+import { boosters, links } from "../data/boosters";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = boosters.mission } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <span class="mark" set:html={mark} />
+        <span>{boosters.name}</span>
+      </a>
+      <nav>
+        <a href={links.store}>Store</a>
+        <a href={links.team}>The team</a>
+        <a href={links.members}>Members</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <p>
+        <strong>{boosters.name}</strong> · {boosters.status} · EIN{" "}
+        {boosters.ein}
+      </p>
+      <p>{boosters.address}</p>
+      <p>{boosters.mission}</p>
+      <p>
+        Looking for the team? <a href={links.team}>raptacon.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  [hidden] {
+    display: none !important;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 var(--font-body);
+  }
+  header,
+  main,
+  footer {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem max(16px, env(safe-area-inset-left));
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  nav {
+    display: flex;
+    gap: 1.25rem;
+  }
+  a {
+    color: var(--green-ink);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .mark svg {
+    width: 2rem;
+    height: 2rem;
+    fill: currentColor;
+  }
+  footer {
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  footer p {
+    margin: 0.25rem 0;
+  }
+</style>
