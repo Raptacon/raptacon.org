@@ -1,0 +1,122 @@
+---
+import Base from "../layouts/Base.astro";
+import { Image } from "astro:assets";
+import { boosters, links } from "../data/boosters";
+import banner from "../assets/team-banner.jpg";
+---
+
+<Base title={boosters.name}>
+  <Image
+    class="banner"
+    src={banner}
+    widths={[640, 1280, 1920]}
+    sizes="(max-width: 60rem) 100vw, 60rem"
+    alt="Raptacon 3200's students and mentors in team shirts with the robot, in a school gym"
+    loading="eager"
+  />
+  <h1>{boosters.name}</h1>
+  <p class="lede">
+    The nonprofit behind FRC Team 3200, Raptacon, at Eaglecrest High School. We
+    raise and look after the money that keeps the team building: parts and
+    tools, event fees and travel.
+  </p>
+
+  <section>
+    <h2>Support the team</h2>
+    <div class="ways">
+      <div>
+        <h3>Donate or pay</h3>
+        <p>
+          Donations, dues and team orders all go through the team store. We're a
+          501(c)(3), so donations are tax-deductible as the law allows.
+        </p>
+        <p>
+          <a href={links.store}>Go to the store</a>
+        </p>
+      </div>
+      <div>
+        <h3>Sponsor us</h3>
+        <p>
+          Businesses sponsor the team at bronze, silver, gold or platinum.
+          Sponsors' logos go on the team shirt, the robot and the pit, and we
+          thank them at every event.
+        </p>
+        <p>
+          Email <a href={`mailto:${links.contact}`}>{links.contact}</a>
+        </p>
+      </div>
+      <div>
+        <h3>Meet the team</h3>
+        <p>
+          Students, mentors, the robots and the season live on the team's own
+          site.
+        </p>
+        <p>
+          <a href={links.team}>raptacon.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>About {boosters.name}</h2>
+    <dl>
+      <dt>Legal name</dt>
+      <dd>{boosters.name}</dd>
+      <dt>Status</dt>
+      <dd>{boosters.status}</dd>
+      <dt>EIN</dt>
+      <dd>{boosters.ein}</dd>
+      <dt>Registered address</dt>
+      <dd>{boosters.address}</dd>
+      <dt>Mission</dt>
+      <dd>{boosters.mission}</dd>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 0.5rem;
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 40rem;
+  }
+  section {
+    margin-block: 2.5rem;
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+  }
+  .ways > div {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0 1.1rem;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.4rem 1.5rem;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 30rem) {
+    dl {
+      grid-template-columns: 1fr;
+    }
+    dd {
+      margin-bottom: 0.6rem;
+    }
+  }
+</style>
