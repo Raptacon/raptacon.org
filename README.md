@@ -25,3 +25,5 @@ make -C raptacon.org ci      # everything CI runs; run it before every push
 The legal name, status, EIN, address and mission live in one place,
 `src/data/boosters.ts`, and appear on the home page and in every footer. They
 must match the Articles of Incorporation and the IRS determination letter.
+
+CI deploys it to Cloudflare Pages: see `docs/DEPLOYMENT.md`.

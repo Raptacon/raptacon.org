@@ -1,7 +1,8 @@
-.PHONY: all install audit dev dev-stop clean build format format-check test check-personal-data check-secrets check-workflows ci
+.PHONY: all install audit dev dev-stop clean build format format-check test check-personal-data check-secrets check-workflows ci deploy
 
-# No usage data sent to Astro from local runs or CI.
+# No usage data sent to Astro or Cloudflare from local runs or CI.
 export ASTRO_TELEMETRY_DISABLED = 1
+export WRANGLER_SEND_METRICS = false
 
 # Local: format, then everything CI runs.
 all: format ci
@@ -23,7 +24,7 @@ dev-stop:
 
 # Stop the dev server, then remove build output. Keeps node_modules.
 clean: dev-stop
-	rm -rf dist .astro
+	rm -rf dist .astro .wrangler
 
 build:
 	npm run build
@@ -55,3 +56,13 @@ check-workflows:
 	zizmor --offline .
 
 ci: audit format-check test check-personal-data check-secrets check-workflows build
+
+# Upload dist/ to Cloudflare Pages (project raptacon-org). CI runs this after
+# every check passes; it needs CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and
+# DEPLOY_BRANCH, and takes DEPLOY_COMMIT (the commit the build came from).
+# DEPLOY_BRANCH=main is production; any other branch is a preview at
+# <branch>.raptacon-org.pages.dev. The branch and commit are read as shell
+# variables, never pasted into the command, so a branch name can't run anything.
+deploy:
+	@test -n "$$DEPLOY_BRANCH" || { echo "DEPLOY_BRANCH is not set"; exit 1; }
+	npm run --silent deploy -- --branch "$$DEPLOY_BRANCH" $${DEPLOY_COMMIT:+--commit-hash "$$DEPLOY_COMMIT"}
